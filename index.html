@@ -45,7 +45,7 @@ h1{font-size:clamp(50px,8vw,86px);line-height:.9;font-weight:700;font-stretch:75
 .tip{color:var(--soft);font-size:13.5px;margin-top:8px;min-height:2.7em}
 #start{width:100%;margin-top:8px}
 @media (max-height:760px){.flags{display:none!important}h1{font-size:38px;margin-bottom:6px}.foe{grid-template-columns:32px 1fr auto;padding:2px 10px 2px 4px}.foe .face{width:32px;height:32px}.foe b{font-size:15px}.foe span{font-size:12.5px}.opt{margin-top:4px}#menu .tip{font-size:13px;margin:6px 0}#names input{padding:5px 10px}}
-@media (pointer:coarse){kbd{display:none!important}}
+@media (pointer:coarse){kbd{display:none!important}input{font-size:16px!important}}
 #menu{scrollbar-width:none}#start{position:sticky;bottom:0;z-index:2}
 @media (max-height:860px){h1{font-size:54px;margin-bottom:10px}#menu{padding-top:12px;padding-bottom:12px}#menu .card{padding:12px}.foe{padding:4px 10px 4px 5px}.tip{min-height:0}.opt{margin-top:7px}#career{margin-top:8px}.flags{margin-bottom:6px}}
 #career{margin-top:12px;color:#fff;text-shadow:0 1px 8px rgba(5,14,30,.7);font-size:14.5px}
@@ -95,7 +95,7 @@ button.ship:hover{background:var(--paper2)}.ship.held{border-color:var(--ink);ba
 #chat{position:fixed;right:12px;bottom:12px;z-index:6;width:min(300px,calc(100% - 24px));height:340px;padding:10px;display:flex;flex-direction:column;gap:8px}body.dock #chat{height:auto;top:auto}body.dock[data-s=place] #chat{height:min(440px,60vh);width:270px}
 #chatHd{font-weight:600;display:flex;align-items:center;gap:7px}#chatHd::before{content:"";width:9px;height:9px;border-radius:50%;background:#2e9e5b}#chatHd[data-s=off]::before{background:var(--red)}
 #chatLog{flex:1;min-height:60px;overflow:auto;font-size:14px;overflow-wrap:anywhere;display:flex;flex-direction:column;gap:4px}#chatLog b{margin-right:6px}#chatLog .sys{color:var(--soft);font-size:13px}#chatLog .them b{color:var(--red)}#chatLog .me b{color:var(--blue)}
-#chatF{display:flex;gap:6px}#chatF input{padding:7px 8px}#chatF .btn{padding:7px 10px;font-size:14px}
+#chatX{position:absolute;right:8px;top:8px;padding:5px 12px;font-size:14px}body.dock #chatX{display:none}#chatF{display:flex;gap:6px}#chatF input{padding:7px 8px}#chatF .btn{padding:7px 10px;font-size:14px}
 body.net #log{display:none}body.dock #right{top:62px;transform:none}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 #nogl{display:none}.nogl .ui,.nogl #tools{display:none}.nogl #nogl{display:block;position:fixed;inset:auto 24px 24px;padding:20px}
@@ -106,7 +106,7 @@ body.net #log{display:none}body.dock #right{top:62px;transform:none}
   .side{top:auto;bottom:10px;transform:none}#left{width:132px;left:8px;padding:8px}#left #own,#left h3,#look span{display:none}#mini{margin:0}
   #right{right:8px;left:148px;width:auto;padding:8px;height:132px}#right h3,.adm{display:none}#right .ship svg{display:none}#right .ship{padding:0 4px;border-width:1px}#right .ship div{font-size:13.5px}
   #dock{left:8px;right:8px;width:auto;padding:10px}#dock p{display:none}#dockShips{display:grid;grid-template-columns:repeat(5,1fr)}#dock .ship div{font-size:11px;display:block}#dock .ship svg,#dock .pips{display:none}#dock .ship{padding:6px 2px;text-align:center}.btns{margin:8px 0 6px}
-  #tools .btn{padding:7px 8px;font-size:13px}#tools #bView{display:none}#chat{bottom:8px;right:8px;width:calc(100% - 16px);height:52vh}
+  #tools .btn{padding:7px 8px;font-size:13px}#tools #bView{display:none}#chat{bottom:8px;right:8px;width:calc(100% - 16px);height:min(300px,40vh)}
   #cta{bottom:150px}#turn{top:54px}#turn b{font-size:16px}#menu{padding:60px 14px 14px}.tip{min-height:0}
 }
 @media (prefers-reduced-motion:reduce){.flags svg{animation:none}#call.go{animation-name:callq}@keyframes callq{0%,100%{opacity:0}15%,75%{opacity:1}}}
@@ -175,7 +175,7 @@ body.net #log{display:none}body.dock #right{top:62px;transform:none}
   <div id="lobHost" class="hide"><p>Send this code to your friend:</p><div id="code"></div><button class="btn" id="copyB">Copy code</button><p><b id="hostS"></b><br><span id="hostR"></span></p></div>
   <p id="lobErr" role="alert"></p><p class="fine">Your friend needs this game too, so send them battleship.html as well. Moves and chat are encrypted and travel through public relay servers.</p><button class="btn" id="lobBack">Back</button></div></div>
 
-<div class="card hide" id="chat"><div id="chatHd"></div><div id="chatLog" role="log"></div><form id="chatF"><input id="chatI" maxlength="300" placeholder="Message" aria-label="Chat message" autocomplete="off"><button type="button" class="btn" id="screamB" title="Play the Wilhelm scream" aria-label="Play the Wilhelm scream">😱</button><button class="btn" id="sendB">Send</button></form></div>
+<div class="card hide" id="chat"><div id="chatHd"></div><button type="button" class="btn" id="chatX" aria-label="Close chat">Close</button><div id="chatLog" role="log"></div><form id="chatF"><input id="chatI" maxlength="300" placeholder="Message" aria-label="Chat message" autocomplete="off"><button type="button" class="btn" id="screamB" title="Play the Wilhelm scream" aria-label="Play the Wilhelm scream">😱</button><button class="btn" id="sendB">Send</button></form></div>
 
 <div class="ui hide" id="over"><div class="card mid"><h2 id="overT"></h2><p id="overS"></p><table id="overX"></table><div id="medals"></div><div id="rank"></div>
   <div class="row"><button class="btn go" id="bAgain">Play again</button><button class="btn" id="bBoards">See boards</button><button class="btn" id="bOverMenu">Menu</button></div></div></div>
@@ -334,8 +334,11 @@ class MB {
 // ---------- targets ----------
 let RT=null, dprScale=1, QUAL=2, seaVAO,seaN, shTex,shFB, cellsTex, labelTex, partVAO,partBuf, HDR=true;
 const SHN=2048;
-function buildTargets(){
-  const dpr=Math.min(window.devicePixelRatio||1,1.75)*dprScale; const w=Math.max(2,Math.round(innerWidth*dpr)),h=Math.max(2,Math.round(innerHeight*dpr));
+let VW=innerWidth,VH=innerHeight;
+const typing=()=>!!document.activeElement?.matches?.('input')&&matchMedia('(pointer:coarse)').matches;
+function measure(){ if(typing()) return; VW=canvas.clientWidth||innerWidth; VH=canvas.clientHeight||innerHeight; }
+function buildTargets(){ measure();
+  const dpr=Math.min(window.devicePixelRatio||1,1.75)*dprScale; const w=Math.max(2,Math.round(VW*dpr)),h=Math.max(2,Math.round(VH*dpr));
   if(RT&&RT.w===w&&RT.h===h) return; if(RT){ RT.tex.concat(RT.b.map(b=>b.t),[RT.dt,RT.ao.t,RT.rf.t]).forEach(t=>gl.deleteTexture(t)); RT.rb.forEach(r=>gl.deleteRenderbuffer(r)); [RT.ms,RT.rs,RT.ao.f,RT.rf.f,...RT.b.map(b=>b.f)].forEach(f=>gl.deleteFramebuffer(f)); }
   canvas.width=w; canvas.height=h; const fmt=HDR?gl.RGBA16F:gl.RGBA8,ty=HDR?gl.HALF_FLOAT:gl.UNSIGNED_BYTE;
   const mk=(W,H)=>{ const t=gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D,t); gl.texImage2D(gl.TEXTURE_2D,0,fmt,W,H,0,gl.RGBA,ty,null); for(const [k,v] of [[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D,k,v); const f=gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER,f); gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,t,0); return {t,f,w:W,h:H}; };
@@ -389,12 +392,12 @@ function stepParts(dt){
 // ---------- camera ----------
 const FOV=.62, cam={x:0,z:0,y:.4,dist:15,pitch:.2,yaw:.5,sx:0,sy:0,trauma:0}, camTo={...cam}; let VP,IVP,camPos=[0,5,10],camRight=[1,0,0],camUp=[0,1,0];
 function camMat(c,shake=0){ const cp=Math.cos(c.pitch); const e=[c.x+Math.sin(c.yaw)*cp*c.dist,c.y+Math.sin(c.pitch)*c.dist,c.z+Math.cos(c.yaw)*cp*c.dist], s=shake*shake*.35, j=q=>s*Math.sin(time*q+q);
-  const t=[c.x+j(41),c.y+j(53),c.z+j(47)], ey=[e[0]+j(37),e[1]+j(61),e[2]+j(43)], v=M.look(ey,t,[j(29)*.12,1,0]), p=M.persp(FOV,innerWidth/innerHeight,.3,260); p[8]-=c.sx; p[9]-=c.sy; return {vp:M.mul(p,v),e:ey,v}; }
+  const t=[c.x+j(41),c.y+j(53),c.z+j(47)], ey=[e[0]+j(37),e[1]+j(61),e[2]+j(43)], v=M.look(ey,t,[j(29)*.12,1,0]), p=M.persp(FOV,VW/VH,.3,260); p[8]-=c.sx; p[9]-=c.sy; return {vp:M.mul(p,v),e:ey,v}; }
 // Finds the camera distance at which a board exactly fits the free part of the screen.
-function fitBoard(slot,pitch,yaw,safe){ const cx=(safe.l+innerWidth-safe.r)/innerWidth-1, cy=1-(safe.t+innerHeight-safe.b)/innerHeight, hx=(innerWidth-safe.l-safe.r)/innerWidth, hy=(innerHeight-safe.t-safe.b)/innerHeight, c={x:0,y:0,z:SLOT_Z[slot],pitch,yaw,sx:0,sy:0,dist:10};
+function fitBoard(slot,pitch,yaw,safe){ const cx=(safe.l+VW-safe.r)/VW-1, cy=1-(safe.t+VH-safe.b)/VH, hx=(VW-safe.l-safe.r)/VW, hy=(VH-safe.t-safe.b)/VH, c={x:0,y:0,z:SLOT_Z[slot],pitch,yaw,sx:0,sy:0,dist:10};
   let lo=6,hi=120,bb; const box=d=>{ c.dist=d; const {vp}=camMat(c); let a=9,b=-9,e=9,f=-9; for(const [x,z] of [[-5.9,-5.9],[5.35,-5.9],[-5.9,5.35],[5.35,5.35]]){ const p=M.pt(vp,x,.1,SLOT_Z[slot]+z); a=Math.min(a,p[0]);b=Math.max(b,p[0]);e=Math.min(e,p[1]);f=Math.max(f,p[1]); } return [a,b,e,f]; };
   for(let i=0;i<26;i++){ const m=(lo+hi)/2; bb=box(m); if(bb[1]-bb[0]>hx*2||bb[3]-bb[2]>hy*2) lo=m; else hi=m; } bb=box(hi); return {x:0,y:0,z:SLOT_Z[slot],pitch,yaw,dist:hi,sx:cx-(bb[0]+bb[1])/2,sy:cy-(bb[2]+bb[3])/2}; }
-function pick(px,py){ if(!IVP) return null; const x=px/innerWidth*2-1,y=1-py/innerHeight*2,a=M.pt(IVP,x,y,-1),b=M.pt(IVP,x,y,1),t=-a[1]/(b[1]-a[1]); if(!(t>0)) return null; return [a[0]+(b[0]-a[0])*t,a[2]+(b[2]-a[2])*t]; }
+function pick(px,py){ if(!IVP) return null; const q=canvas.getBoundingClientRect(),x=(px-q.left)/q.width*2-1,y=1-(py-q.top)/q.height*2,a=M.pt(IVP,x,y,-1),b=M.pt(IVP,x,y,1),t=-a[1]/(b[1]-a[1]); if(!(t>0)) return null; return [a[0]+(b[0]-a[0])*t,a[2]+(b[2]-a[2])*t]; }
 
 // ---------- frame ----------
 const cellData=new Uint8Array(10*20*4), hover={slot:0,c:0,r:0,on:0,col:hex('#f7c23c')};
@@ -422,7 +425,7 @@ function render(scene){
   gl.depthMask(true); if(T.surf!==1) sky(); gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D,null); gl.activeTexture(gl.TEXTURE0);
   if(QUAL>1){ // contact shadows from the depth of the finished scene
     gl.disable(gl.BLEND); gl.bindFramebuffer(gl.READ_FRAMEBUFFER,RT.ms); gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER,RT.rs); gl.blitFramebuffer(0,0,RT.w,RT.h,0,0,RT.w,RT.h,gl.DEPTH_BUFFER_BIT,gl.NEAREST); gl.disable(gl.DEPTH_TEST);
-    gl.bindFramebuffer(gl.FRAMEBUFFER,RT.ao.f); gl.viewport(0,0,RT.ao.w,RT.ao.h); gl.bindTexture(gl.TEXTURE_2D,RT.dt); PR.ao.use().i('uTx',0).m('uIVP',IVP).v3('uCam',camPos).v2('uPx',1/innerWidth*innerHeight,1).f('uK',1.05); gl.drawArrays(gl.TRIANGLES,0,3);
+    gl.bindFramebuffer(gl.FRAMEBUFFER,RT.ao.f); gl.viewport(0,0,RT.ao.w,RT.ao.h); gl.bindTexture(gl.TEXTURE_2D,RT.dt); PR.ao.use().i('uTx',0).m('uIVP',IVP).v3('uCam',camPos).v2('uPx',1/VW*VH,1).f('uK',1.05); gl.drawArrays(gl.TRIANGLES,0,3);
     gl.bindFramebuffer(gl.FRAMEBUFFER,RT.ms); gl.viewport(0,0,RT.w,RT.h); gl.bindTexture(gl.TEXTURE_2D,RT.ao.t); gl.enable(gl.BLEND); gl.blendFunc(gl.ZERO,gl.SRC_COLOR); PR.aoput.use().i('uTx',0).v2('uPx',1/RT.ao.w,1/RT.ao.h); gl.drawArrays(gl.TRIANGLES,0,3); gl.enable(gl.DEPTH_TEST); }
   blend();
   gl.bindTexture(gl.TEXTURE_2D,labelTex); PR.tex.use().m('uVP',VP).i('uTx',0).f('uY',.185); for(let i=0;i<2;i++) if(slotVis[i]>.02){ PR.tex.v4('uR',[0,SLOT_Z[i],12,12]).v4('uCol',[...T.label,slotVis[i]]); gl.drawArrays(gl.TRIANGLE_STRIP,0,4); }
@@ -434,7 +437,7 @@ function render(scene){
   gl.bindFramebuffer(gl.READ_FRAMEBUFFER,RT.ms); gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER,RT.rs); gl.blitFramebuffer(0,0,RT.w,RT.h,0,0,RT.w,RT.h,gl.COLOR_BUFFER_BIT,gl.NEAREST);
   const pass=(p,src,dst,dx,dy)=>{ gl.bindFramebuffer(gl.FRAMEBUFFER,dst?dst.f:null); gl.viewport(0,0,dst?dst.w:RT.w,dst?dst.h:RT.h); gl.bindTexture(gl.TEXTURE_2D,src.t); p.use().i('uTx',0).v2('uPx',dx,dy); gl.drawArrays(gl.TRIANGLES,0,3); }, B=RT.b;
   pass(PR.bright,RT.res,B[0],1/RT.w,1/RT.h); pass(PR.blur,B[0],B[1],1/B[0].w,0); pass(PR.blur,B[1],B[0],0,1/B[0].h); pass(PR.blur,B[0],B[2],1/B[2].w,0); pass(PR.blur,B[2],B[3],0,1/B[2].h); pass(PR.blur,B[3],B[2],1.7/B[2].w,0); pass(PR.blur,B[2],B[3],0,1.7/B[2].h);
-  gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D,B[0].t); gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D,B[3].t); gl.activeTexture(gl.TEXTURE0); PR.post.use().i('uB1',1).i('uB2',2).f('uT',time%100).f('uRain',env.rain).f('uExpo',env.expo).f('uAsp',innerWidth/innerHeight).f('uHurt',hurt).v3('uGrade',env.grade); pass(PR.post,RT.res,null,0,0);
+  gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D,B[0].t); gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D,B[3].t); gl.activeTexture(gl.TEXTURE0); PR.post.use().i('uB1',1).i('uB2',2).f('uT',time%100).f('uRain',env.rain).f('uExpo',env.expo).f('uAsp',VW/VH).f('uHurt',hurt).v3('uGrade',env.grade); pass(PR.post,RT.res,null,0,0);
 }
 // ============================================================
 //  SHADERS
@@ -980,12 +983,12 @@ function logShot(who,i,res){ const d=el('div'); d.append(`${who} ${coord(i)}: `)
 
 // ---------- views ----------
 function show(id){ for(const s of ['menu','place','play','pass','over','lobby']) $('#'+s).classList.toggle('hide',s!==id&&!(id==='over'&&s==='play')); $('#bMenu').classList.toggle('hide',id==='menu'||id==='lobby'); document.body.dataset.s=id; chatLayout(); }
-function safeArea(){ const W=innerWidth,H=innerHeight,R=s=>$(s).getBoundingClientRect(); if(G.phase==='place'||G.phase==='pass'){ const d=R('#dock'); return W>=720?{l:(d.width?d.right:200)+14,r:document.body.classList.contains('dock')?R('#chat').width+26:18,t:58,b:18}:{l:6,r:6,t:54,b:(d.height?H-d.top:190)+8}; }
+function safeArea(){ measure(); const W=VW,H=VH,R=s=>$(s).getBoundingClientRect(); if(G.phase==='place'||G.phase==='pass'){ const d=R('#dock'); return W>=720?{l:(d.width?d.right:200)+14,r:document.body.classList.contains('dock')?R('#chat').width+26:18,t:58,b:18}:{l:6,r:6,t:54,b:(d.height?H-d.top:190)+8}; }
   const t=R('#turn'),a=R('#left'),b=R('#right'); return W>=720?{l:a.right+10,r:W-b.left+10,t:t.bottom+8,b:72}:{l:6,r:6,t:t.bottom+6,b:H-Math.min(a.top,b.top)+(G.await?62:8)}; }
 function setView(v,snap){ G.view=v; if(v==='menu'){ const w=innerWidth>=900; Object.assign(camTo,{x:0,z:0,y:.5,dist:w?13.5:17,pitch:.2,sx:w?.36:0,sy:w?-.05:.5}); }
-  else { const s=safeArea(),tall=(innerWidth-s.l-s.r)/(innerHeight-s.t-s.b)<.95; Object.assign(camTo,fitBoard(v==='home'?1:0,tall?1.24:1.0,0,s)); if(G.phase==='over'&&!$('#over').classList.contains('hide')) camTo.dist*=.96; }
+  else { const s=safeArea(),tall=(VW-s.l-s.r)/(VH-s.t-s.b)<.95; Object.assign(camTo,fitBoard(v==='home'?1:0,tall?1.24:1.0,0,s)); if(G.phase==='over'&&!$('#over').classList.contains('hide')) camTo.dist*=.96; }
   if(snap){ const {yaw,trauma}=cam; Object.assign(cam,camTo,{trauma}); } $('#lookT').textContent=v==='home'?'Click to aim again':'Click for a closer look'; }
-addEventListener('resize',()=>{ if(gl) setView(G.view,G.phase!=='menu'&&G.phase!=='lobby'); hud(); chatLayout(); });
+addEventListener('resize',()=>{ if(typing()) return chatLayout(); if(gl) setView(G.view,G.phase!=='menu'&&G.phase!=='lobby'); hud(); chatLayout(); });
 
 // ---------- drawing the board state ----------
 function refreshCells(){ cellData.fill(0); const put=(slot,p)=>{ for(let i=0;i<100;i++){ const o=(slot*100+i)*4; if(p.shots[i]===1) cellData[o+1]=i===p.last?255:150; else if(p.shots[i]===2) cellData[o]=shipOf(p,i)?.sunk?70:255; else if(p.shots[i]===3) cellData[o+1]=90; } if(slot===0) for(const i of G.picks) cellData[i*4+2]=128; };
@@ -1118,10 +1121,10 @@ function hoverFromPointer(){ if(ptr.x<0||ptr.touch) return; onMove(); }
 function onMove(){ if(G.phase==='place'){ const i=cellUnder(1); if(hold.id>=0){ if(i>=0&&i!==hold.at) moveHold(i); hover.on=0; } else setHover(1,i>=0&&home().board[i]>=0?i:-1); canvas.style.cursor=hold.id>=0?'grabbing':hover.on?'grab':'default'; }
   else if(G.phase==='play'&&!G.busy&&G.view==='target'){ const i=cellUnder(0); if(i!==aim){ aim=i; if(i>=0&&!target().shots[i]) Snd.tick(); } const ok=i>=0&&!target().shots[i]; setHover(0,i); hover.col=hex(ok?(G.mode==='two'?PCOL[G.current]:PCOL[0]):'#8fa3b5'); canvas.style.cursor=ok?'crosshair':'default'; } else { hover.on=0; canvas.style.cursor='default'; } }
 canvas.addEventListener('pointermove',e=>{ ptr={x:e.clientX,y:e.clientY,touch:e.pointerType==='touch'}; onMove(); });
-for(const t of ['touchstart','touchmove']) canvas.addEventListener(t,e=>{ if(e.cancelable) e.preventDefault(); },{passive:false});
+for(const t of ['touchstart','touchmove']) canvas.addEventListener(t,e=>{ if(e.cancelable&&!(e.touches.length>1&&window.visualViewport?.scale>1.01)) e.preventDefault(); },{passive:false});
 canvas.addEventListener('pointercancel',()=>{ if(G.phase==='place'&&hold.id>=0) dropBack(); hold.down=-1; });
 canvas.addEventListener('pointerleave',()=>{ if(!ptr.touch){ ptr.x=-1; hover.on=0; aim=-1; } });
-canvas.addEventListener('pointerdown',e=>{ if(e.button) return; Snd.init(); ptr={x:e.clientX,y:e.clientY,touch:e.pointerType==='touch'};
+canvas.addEventListener('pointerdown',e=>{ if(e.button) return; Snd.init(); if(leaveChat()) return; ptr={x:e.clientX,y:e.clientY,touch:e.pointerType==='touch'};
   if(G.phase==='place'){ const i=cellUnder(1); if(i<0) return; if(hold.id>=0){ moveHold(i); dropHold(); } else if(home().board[i]>=0){ hold.down=i; grabShip(home().board[i],i); canvas.setPointerCapture(e.pointerId); } onMove(); }
   else if(G.phase==='play'){ if(G.busy){ if(!G.await&&!G.volley) turbo=3; return; } if(G.view==='home'){ setView('target'); return hud(); } const was=aim,i=cellUnder(0); aim=i; onMove(); if(!ptr.touch||was===i||G.rule===2) shoot(i); else hud(); } });
 canvas.addEventListener('pointerup',()=>{ if(G.phase==='place'&&hold.id>=0&&hold.down>=0){ const i=cellUnder(1),d=hold.down; hold.down=-1; if(i!==d&&!dropHold()) dropBack(); onMove(); } hold.down=-1; if(ptr.touch&&G.phase==='place') hover.on=0; });
@@ -1172,8 +1175,9 @@ class Relay { constructor(url,inbox,onData,onOpen){ Object.assign(this,{url,inbo
     w.onopen=()=>w.send(this.pkt(0x10,this.str('MQTT'),[4,2,0,180],this.str('bs'+rid(14)))); this.beat=setInterval(()=>{ if(this.up) w.send(new Uint8Array([0xc0,0])); },45000);
     w.onmessage=e=>{ const d=new Uint8Array(e.data),j=new Uint8Array(buf.length+d.length); j.set(buf); j.set(d,buf.length); buf=j; for(;;){ if(buf.length<2) return; let n=0,m=1,p=1,b; do{ if(p>=buf.length) return; b=buf[p++]; n+=(b&127)*m; m*=128; }while(b&128&&p<5); if(n>65536) return w.close(); if(buf.length<p+n) return; const type=buf[0]>>4,body=buf.slice(p,p+n); buf=buf.slice(p+n);
       if(type===2){ if(body[1]) return w.close(); w.send(this.pkt(0x82,[0,1],this.str(this.inbox),[0])); } else if(type===9){ this.up=true; this.tries=0; this.onOpen(); } else if(type===3) this.onData(body.slice(2+(body[0]<<8|body[1]))); } };
-    w.onclose=()=>{ clearInterval(this.beat); this.up=false; if(!this.dead) setTimeout(()=>this.connect(),Math.min(15000,1000*2**this.tries++)); }; }
+    w.onclose=()=>{ clearInterval(this.beat); this.up=false; if(!this.dead) this.again=setTimeout(()=>this.connect(),Math.min(15000,1000*2**this.tries++)); }; }
   post(topic,data){ if(this.up&&this.w.readyState===1) this.w.send(this.pkt(0x30,this.str(topic),data)); }
+  renew(){ if(this.dead) return; clearInterval(this.beat); clearTimeout(this.again); this.up=false; this.tries=0; const w=this.w; if(w){ w.onclose=w.onmessage=w.onopen=null; try{ w.close(); }catch{} } this.connect(); }
   close(){ this.dead=true; clearInterval(this.beat); try{ this.w.close(); }catch{} } }
 
 const Net={ on:false, linked:false,
@@ -1187,7 +1191,8 @@ const Net={ on:false, linked:false,
   async seal(o,to=this.peer){ const iv=crypto.getRandomValues(new Uint8Array(12)), c=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:enc.encode(this.me)},this.key,enc.encode(JSON.stringify({f:this.sid,to,a:this.next-1,...o})))), d=new Uint8Array(12+c.length); d.set(iv); d.set(c,12); return d; },
   async post(o,to){ const run=this.run,box=this.outbox,d=await this.seal(o,to); if(this.run!==run) return; this.lastPost=Date.now(); for(const r of this.relays) r.post(box,d); },
   send(m){ if(!this.on) return; const o={s:++this.seq,m,at:Date.now()}; this.out.push(o); this.post({s:o.s,m}); },
-  tick(){ const now=Date.now(); for(const o of this.out) if(now-o.at>1900){ o.at=now; this.post({s:o.s,m:o.m}); } if(this.linked&&now-this.lastPost>3800) this.post({hb:1}); chatHead(); lobbyState(); },
+  renew(){ this.renewed=Date.now(); this.relays.forEach(r=>r.renew()); },
+  tick(){ const now=Date.now(); if(this.linked&&!document.hidden&&now-this.seen>12000&&now-(this.renewed||0)>20000) this.renew(); for(const o of this.out) if(now-o.at>1900){ o.at=now; this.post({s:o.s,m:o.m}); } if(this.linked&&now-this.lastPost>3800) this.post({hb:1}); chatHead(); lobbyState(); },
   async receive(d){ if(d.length<30||d.length>9000||!this.on) return; const run=this.run; let o; try{ o=JSON.parse(dec.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:d.slice(0,12),additionalData:enc.encode(this.them)},this.key,d.slice(12)))); }catch{ return; } if(this.run!==run||!o||typeof o.f!=='string') return;
     if(!this.peer){ if(this.role==='h'){ if(o.to!==null||o.s!==1||o.m?.t!=='hello') return; } else { if(o.to!==this.sid) return; if(o.full){ this.close(); return lobbyError('That game already has two players.'); } } this.peer=o.f; }
     else if(o.f!==this.peer){ if(this.role==='h'&&o.m?.t==='hello') this.post({full:1},o.f); return; } else if(o.to!==this.sid&&!(this.role==='h'&&o.to===null)) return;
@@ -1233,15 +1238,21 @@ function chatAdd(who,text,cls='sys'){ const d=el('div',cls); if(who) d.append(el
 function chatHead(){ const h=$('#chatHd'); if(!Net.on&&!Net.name) return; const away=Net.linked&&Date.now()-Net.seen>14000; h.textContent=!Net.linked?`${Net.name||'Friend'} left`:!Net.up?'Reconnecting':away?`${Net.name} is away`:Net.name; h.dataset.s=!Net.linked||!Net.up||away?'off':'on'; }
 function chatLayout(){ const net=document.body.classList.contains('net')&&['place','play','over'].includes(document.body.dataset.s); $('#bChat').classList.toggle('hide',!net); $('#chat').classList.toggle('hide',!net||!chatOpen); if(chatOpen) unread=0; $('#bChat').textContent=unread?`Chat (${unread})`:'Chat'; const dock=docked()&&chatOpen&&net; document.body.classList.toggle('dock',dock); const c=$('#chat').style; if(dock&&document.body.dataset.s!=='place'){ c.top=$('#right').getBoundingClientRect().bottom+10+'px'; c.width=$('#right').offsetWidth+'px'; } else { c.top=''; c.width=''; } }
 function togChat(o=!chatOpen){ chatOpen=o; chatLayout(); if(G.phase!=='menu'&&G.phase!=='lobby') setView(G.view); const l=$('#chatLog'); l.scrollTop=l.scrollHeight; }
-$('#bChat').onclick=()=>togChat(); $('#chatF').onsubmit=e=>{ e.preventDefault(); const i=$('#chatI'),x=i.value.trim().slice(0,300); if(!x||!Net.linked) return; Net.send({t:'chat',x}); chatAdd('You',x,'me'); i.value=''; };
+// On a phone the chat lies over the board, so it goes away after sending, with Close, and when the board is touched.
+function leaveChat(){ const t=typing(); if(t) document.activeElement.blur(); if(chatOpen&&!docked()&&document.body.classList.contains('net')) togChat(false); return t; }
+$('#chatX').onclick=()=>{ leaveChat(); if(chatOpen) togChat(false); }; $('#bChat').onclick=()=>togChat(); $('#chatF').onsubmit=e=>{ e.preventDefault(); const i=$('#chatI'),x=i.value.trim().slice(0,300); if(!x||!Net.linked) return; Net.send({t:'chat',x}); chatAdd('You',x,'me'); i.value=''; if(!docked()){ leaveChat(); if(chatOpen) togChat(false); $('#bChat').textContent='Sent'; setTimeout(chatLayout,1400); } };
 $('#screamB').onclick=()=>{ if(!Net.linked||Date.now()-fxAt<1500) return; fxAt=Date.now(); Net.send({t:'fx',k:'wilhelm'}); chatAdd('You',SCREAM,'me'); Snd.scream(0,true); };
-const TITLE=document.title; function ping(t){ if(document.hidden) document.title=t+' Battleship'; } document.addEventListener('visibilitychange',()=>{ if(!document.hidden) document.title=TITLE; }); addEventListener('pagehide',()=>{ Net.leave(); });
+const TITLE=document.title; function ping(t){ if(document.hidden) document.title=t+' Battleship'; } let hidAt=0; document.addEventListener('visibilitychange',()=>{ if(document.hidden) return void (hidAt=Date.now()); document.title=TITLE; if(Net.linked&&Date.now()-hidAt>4000) Net.renew(); }); addEventListener('pagehide',()=>{ Net.leave(); });
 new ResizeObserver(()=>{ if(document.body.classList.contains('dock')) chatLayout(); }).observe($('#right'));
 // an invite link opens the lobby with the code filled in
 function fromLink(){ const m=/^#join=([A-Za-z0-9]{8})$/.exec(location.hash); if(!m||G.phase!=='menu') return; history.replaceState(null,'',location.pathname+location.search); store.foe='net'; paintMenu(); lobby(); $('#joinI').value=m[1].toUpperCase(); }
 addEventListener('hashchange',fromLink); setTimeout(fromLink,0);
 // keep the chat above a phone's on-screen keyboard
-if(window.visualViewport){ const vv=visualViewport,fit=()=>{ const kb=Math.max(0,innerHeight-vv.height-vv.offsetTop),c=$('#chat').style; c.bottom=kb>80?kb+8+'px':''; c.maxHeight=kb>80?vv.height-16+'px':''; }; vv.addEventListener('resize',fit); vv.addEventListener('scroll',fit); }
+{ const vv=window.visualViewport,c=$('#chat').style; const fit=()=>{ const kb=vv&&typing()?Math.max(0,innerHeight-vv.height-vv.offsetTop):0; c.bottom=kb>80?kb+8+'px':''; c.maxHeight=kb>80?vv.height-16+'px':''; if(!typing()) home0(); };
+  // iPhones can leave the page pushed up after the keyboard closes
+  const home0=()=>{ if(scrollX||scrollY||document.body.scrollTop||document.documentElement.scrollTop||vv&&vv.scale<1.01&&vv.offsetTop>0){ document.body.scrollTop=0; scrollTo(0,0); } };
+  if(vv) for(const t of ['resize','scroll']) vv.addEventListener(t,fit); addEventListener('focusin',()=>{ if(typing()) canvas.style.height=VH+'px'; setTimeout(fit,60); });
+  addEventListener('focusout',()=>{ for(const t of [30,350,900]) setTimeout(()=>{ if(typing()) return; canvas.style.height=''; const w=VW,q=VH; fit(); measure(); if(gl&&(w!==VW||q!==VH)&&!inPort()) setView(G.view,true); },t); }); }
 // ---------- loop ----------
 let bolt=6,frameMs=0,frames=0,wasMs=0,tune=true;
 function simulate(dt){ time+=dt; const g=dt*turbo; stepTimers(g);
@@ -1251,11 +1262,11 @@ function simulate(dt){ time+=dt; const g=dt*turbo; stepTimers(g);
   if(G.view==='menu') camTo.yaw=calmMotion?.5:.55+Math.sin(time*.07)*.45; else { const mx=ptr.x<0||calmMotion||ptr.touch?0:ptr.x/innerWidth-.5; camTo.yaw=-mx*.07; }
   const k=1-Math.exp(-g*(G.view==='menu'?3:7)); for(const n of ['x','y','z','dist','pitch','yaw','sx','sy']) cam[n]=lerp(cam[n],camTo[n],k); cam.trauma=calmMotion?0:Math.max(0,cam.trauma-dt*1.7); hurt=Math.max(0,hurt-dt*1.6);
   flash*=Math.exp(-dt*7); if(env.rain>.5&&!calmMotion&&(bolt-=dt)<0){ bolt=rnd(8,18); flash=.9; if(!inPort()||Snd.ctx) Snd.thunder(); }
-  const a=$('#aim'); if(G.phase==='play'&&hover.on&&!ptr.touch&&!G.busy){ const [x,z]=cellXZ(0,idx(hover.r,hover.c)); if(VP){ const p=M.pt(VP,x+.5,.2,z-.5); a.style.transform=`translate(${(p[0]+1)/2*innerWidth+4}px,${(1-p[1])/2*innerHeight-22}px)`; a.textContent=coord(idx(hover.r,hover.c)); a.classList.remove('hide'); } } else a.classList.add('hide'); }
-let last=0; function frame(now){ const ms=now-last; last=now; const dt=Math.min(.05,ms/1000||.016); simulate(dt); render(buildScene(dt));
+  const a=$('#aim'); if(G.phase==='play'&&hover.on&&!ptr.touch&&!G.busy){ const [x,z]=cellXZ(0,idx(hover.r,hover.c)); if(VP){ const p=M.pt(VP,x+.5,.2,z-.5); a.style.transform=`translate(${(p[0]+1)/2*VW+4}px,${(1-p[1])/2*VH-22}px)`; a.textContent=coord(idx(hover.r,hover.c)); a.classList.remove('hide'); } } else a.classList.add('hide'); }
+let last=0; function frame(now){ const ms=now-last; last=now; requestAnimationFrame(frame); const dt=Math.min(.05,ms/1000||.016); try{ simulate(dt); if(!gl.isContextLost()) render(buildScene(dt)); }catch(e){ if(!frame.err){ frame.err=1; console.error(e); } }
   if(tune&&ms<100){ frameMs+=ms; if(++frames===60){ const a=frameMs/60; frameMs=frames=0; // lower the resolution only while that really makes frames faster
-    if(a>21&&QUAL>1){ QUAL=1; wasMs=0; } else if(wasMs&&a>wasMs*.92){ dprScale/=.8; tune=false; } else if(a>23&&dprScale>.5){ wasMs=a; dprScale*=.8; } else wasMs=0; } } requestAnimationFrame(frame); }
-canvas.addEventListener('webglcontextlost',e=>e.preventDefault()); canvas.addEventListener('webglcontextrestored',()=>location.reload());
+    if(a>21&&QUAL>1){ QUAL=1; wasMs=0; } else if(wasMs&&a>wasMs*.92){ dprScale/=.8; tune=false; } else if(a>23&&dprScale>.5){ wasMs=a; dprScale*=.8; } else wasMs=0; } } }
+canvas.addEventListener('webglcontextlost',e=>e.preventDefault()); canvas.addEventListener('webglcontextrestored',()=>{ for(const o of [PR,PEND]) for(const k in o) delete o[k]; for(const k in THEMES) THEMES[k].mesh=null; MESH={}; RT=null; QUAL=1; dprScale=Math.max(.5,dprScale*.8); initGL(); });
 Snd.muted=store.mute; paintTools(); show('menu'); paintMenu(); setSea(menuSea,true);
 if(gl){ initGL(); setView('menu',true); cam.dist=20; requestAnimationFrame(frame); }
 window.BS={G,store,hold,parts,cam,camTo,step(dt,n=1){ for(let i=0;i<n;i++) simulate(dt); render(buildScene(dt)); },shoot,aiPick,fire,randomFleet,newPlayer,allSunk,cellXZ,start,battle,ready};
